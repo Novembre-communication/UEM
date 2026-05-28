@@ -143,6 +143,17 @@
   .doc-footer { background: var(--uem-dark); color: rgba(255,255,255,0.45); text-align: center; padding: 18px 48px; font-size: 11.5px; display: flex; justify-content: space-between; align-items: center; }
   .doc-footer strong { color: white; font-weight: 600; }
 
+
+  /* ACCORDION */
+  .platform-header { cursor: pointer; user-select: none; }
+  .platform-header:hover .platform-header-text h2 { color: var(--uem-blue); transition: color 0.2s; }
+  .accordion-toggle { display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 50%; background: var(--uem-gray); border: 1px solid var(--uem-border); margin-left: 16px; flex-shrink: 0; transition: background 0.2s, transform 0.3s; }
+  .accordion-toggle svg { transition: transform 0.3s; }
+  .accordion-body { overflow: hidden; transition: max-height 0.5s ease, opacity 0.4s ease; max-height: 0; opacity: 0; }
+  .accordion-body.open { max-height: 9999px; opacity: 1; }
+  .platform-header.open .accordion-toggle { background: var(--uem-blue); border-color: var(--uem-blue); }
+  .platform-header.open .accordion-toggle svg { transform: rotate(180deg); }
+  .platform-divider { transition: opacity 0.3s; }
   @media print { body { background: white; } }
 </style>
 </head>
@@ -182,7 +193,11 @@
         <div class="subtitle">Contenu commun Facebook &amp; Instagram · Proximité · Valorisation · Engagement local · 5 publications / mois</div>
       </div>
       <div class="platform-tone-badge">Ton : chaleureux · proche · authentique</div>
+      <div class="accordion-toggle">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
     </div>
+    <div class="accordion-body" id="body-meta">
 
     <!-- INTENTION ÉDITORIALE -->
     <div class="editorial-intent">
@@ -460,6 +475,7 @@
         </div>
       </div>
     </div>
+    </div><!-- /accordion-body-meta -->
   </div><!-- /meta -->
 
   <div class="platform-divider"></div>
@@ -475,7 +491,11 @@
         <div class="subtitle">Marque employeur · Services B2B &amp; collectivités · Expertise énergétique · Recrutement · Partenaires · 1 publication / semaine</div>
       </div>
       <div class="platform-tone-badge">Ton : expert · engagé · inspirant</div>
+      <div class="accordion-toggle">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
     </div>
+    <div class="accordion-body" id="body-linkedin">
 
     <div class="editorial-intent">
       <div class="intent-block">
@@ -698,6 +718,7 @@
       </div>
     </div>
 
+    </div><!-- /accordion-body-linkedin -->
   </div><!-- /linkedin -->
 
 </div><!-- /main -->
@@ -708,5 +729,28 @@
   <div>Réalisé par <strong>Agence Novembre</strong> · Mai 2026</div>
 </div>
 
+
+<script>
+  function initAccordion(headerId, bodyId) {
+    const header = document.querySelector(headerId);
+    const body = document.getElementById(bodyId);
+    if (!header || !body) return;
+    header.addEventListener('click', function() {
+      const isOpen = body.classList.contains('open');
+      body.classList.toggle('open', !isOpen);
+      header.classList.toggle('open', !isOpen);
+    });
+  }
+  // Open both by default on load
+  document.addEventListener('DOMContentLoaded', function() {
+    initAccordion('.platform-section:first-of-type .platform-header', 'body-meta');
+    initAccordion('.platform-section:last-of-type .platform-header', 'body-linkedin');
+    // Start both open
+    document.getElementById('body-meta').classList.add('open');
+    document.querySelector('.platform-section:first-of-type .platform-header').classList.add('open');
+    document.getElementById('body-linkedin').classList.add('open');
+    document.querySelector('.platform-section:last-of-type .platform-header').classList.add('open');
+  });
+</script>
 </body>
 </html>
